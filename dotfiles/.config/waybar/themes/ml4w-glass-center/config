@@ -1,4 +1,4 @@
-{
+﻿{
     // General Settings
     "layer": "top",
     "margin-top": 8,
@@ -13,7 +13,8 @@
     ],
     // Modules Left
     "modules-left": [
-        "custom/appmenu",
+        "custom/launcher",
+        "custom/terminal",
         "clock",
         //"wlr/taskbar",
         //"group/quicklinks",

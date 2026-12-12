@@ -140,6 +140,17 @@
     "on-click": "qalculate-gtk",
     "tooltip-format": "Open calculator"
   },
+  // Quick launchers (safe on broken GL/vmwgfx: fuzzel uses shared memory)
+  "custom/launcher": {
+    "format": "Apps",
+    "on-click": "fuzzel",
+    "tooltip-format": "Open application launcher (fuzzel)"
+  },
+  "custom/terminal": {
+    "format": "Term",
+    "on-click": "~/.config/ml4w/settings/terminal.sh",
+    "tooltip-format": "Open a terminal"
+  },
   // Rofi Application Launcher
   "custom/appmenu": {
     // START APPS LABEL
