@@ -22,11 +22,14 @@ hl.on("hyprland.start", function ()
     -- Load cursor
     hl.exec_cmd("hyprctl setcursor Bibata-Modern-Ice 24")
 
-    -- Start listeners
-    hl.exec_cmd("~/.config/ml4w/listeners.sh --startall")
+    -- Start listeners (optional)
+    hl.exec_cmd("[ -x ~/.config/ml4w/listeners.sh ] && ~/.config/ml4w/listeners.sh --startall >/dev/null 2>&1 &")
 
     -- Start waybar
-    hl.exec_cmd(HOME .. "/.config/waybar/launch.sh")
+    hl.exec_cmd("[ -x $HOME/.config/waybar/launch.sh ] && $HOME/.config/waybar/launch.sh >/dev/null 2>&1 &")
+
+    -- Wallpaper: hyprpaper is the reliable fallback on minimal Copper images.
+    hl.exec_cmd("sh -lc 'command -v hyprpaper >/dev/null 2>&1 || exit 0; pkill -x hyprpaper >/dev/null 2>&1 || true; exec hyprpaper >/tmp/hyprpaper.log 2>&1' &")
 
     -- Start polkit agent: prefer hyprpolkitagent.service (Ubuntu, via
     -- packages-ubuntu -- its unit is WantedBy=graphical-session.target,

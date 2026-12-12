@@ -1,7 +1,8 @@
-﻿#!/usr/bin/env bash
-# Prefer a non-GL terminal first for VM/GPU compatibility (kitty can crash on broken EGL/vmwgfx).
-for t in xfce4-terminal foot alacritty kitty xterm; do
+#!/usr/bin/env bash
+# Prefer a lightweight non-GL terminal first for VM/GPU compatibility.
+# (kitty/alacritty can misbehave on broken EGL/vmwgfx; xfce4-terminal is fallback.)
+for t in foot footclient xfce4-terminal xterm uxterm alacritty kitty; do
   command -v "$t" >/dev/null 2>&1 && exec "$t" "$@"
 done
-echo "No supported terminal found (tried xfce4-terminal foot alacritty kitty xterm)" >&2
+echo "No supported terminal found (tried foot footclient xfce4-terminal xterm uxterm alacritty kitty)" >&2
 exit 1
