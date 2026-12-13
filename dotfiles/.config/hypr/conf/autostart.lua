@@ -14,8 +14,9 @@ hl.on("hyprland.start", function ()
     -- Start waybar
     hl.exec_cmd("[ -x $HOME/.config/waybar/launch.sh ] && $HOME/.config/waybar/launch.sh >/dev/null 2>&1 &")
 
-    -- Wallpaper: hyprpaper is the reliable fallback on minimal Copper images.
-    hl.exec_cmd("sh -lc 'command -v hyprpaper >/dev/null 2>&1 || exit 0; pkill -x hyprpaper >/dev/null 2>&1 || true; exec hyprpaper >/tmp/hyprpaper.log 2>&1' &")
+    -- Wallpaper: try hyprpaper, fall back to swaybg. The helper waits long
+    -- enough to notice hyprpaper dying instead of leaving a black desktop.
+    hl.exec_cmd("$HOME/.config/ml4w/scripts/copper-wallpaper &")
 
     -- The polkit agent is D-Bus activated by the service file the hyprland
     -- payload ships. There is no systemd --user to start it, and starting it

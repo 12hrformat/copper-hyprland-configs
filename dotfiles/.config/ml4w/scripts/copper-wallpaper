@@ -1,0 +1,32 @@
+#!/usr/bin/env sh
+# Copper's wallpaper starter: use hyprpaper when it works, fall back to the
+# plain Wayland background client when it does not. A missing wallpaper is the
+# first thing anyone notices, and on a minimal image the reason is usually that
+# one of the two programs is absent or lost its DRM-adjacent dependencies.
+set -u
+
+WALL=${COPPER_WALLPAPER:-/usr/share/copper/wallpapers/copper-default.png}
+STATE=${XDG_RUNTIME_DIR:-/tmp}
+LOG="$STATE/copper-wallpaper.log"
+
+[ -r "$WALL" ] || exit 0
+
+pkill -x hyprpaper >/dev/null 2>&1 || true
+pkill -x swaybg >/dev/null 2>&1 || true
+
+# hyprpaper keeps painting after a transient failure, so give it a moment and
+# only fall through when the process is really gone.
+if command -v hyprpaper >/dev/null 2>&1; then
+    hyprpaper >"$LOG" 2>&1 &
+    sleep 2
+    if pgrep -x hyprpaper >/dev/null 2>&1; then
+        exit 0
+    fi
+    echo "copper-wallpaper: hyprpaper exited, trying swaybg" >>"$LOG"
+fi
+
+if command -v swaybg >/dev/null 2>&1; then
+    swaybg -i "$WALL" -m fill >>"$LOG" 2>&1 &
+fi
+
+exit 0
