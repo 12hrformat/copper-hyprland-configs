@@ -1,0 +1,36 @@
+# Copper Linux -- the components starthyprland checks before it starts Hyprland.
+#
+# Three whitespace-separated columns:
+#
+#   <name>   <probe>                       <how>
+#
+# <probe> is a path that exists when the component is present. starthyprland
+# installs the missing ones whose <how> is "ingot", by asking ingot for them.
+# <how> of "image" means the Copper ISO already ships it: the line is kept so
+# the report is honest about what the desktop expects, and a missing one is
+# reported as a broken image instead of being installed.
+#
+# The hypr* tools arrive with the hyprland payload itself, so on a machine that
+# got this far they are present; the lines still document the contract.
+#
+# Nothing here is required to start the session. Only missing components are
+# offered, one ingot call each, and a failed install never stops the rest.
+
+hyprland             /usr/bin/Hyprland             ingot
+hyprlock             /usr/bin/hyprlock             ingot
+hyprpaper            /usr/bin/hyprpaper            ingot
+hypridle             /usr/bin/hypridle             ingot
+hyprpicker           /usr/bin/hyprpicker           ingot
+hyprpolkitagent      /usr/libexec/hyprpolkitagent ingot
+
+waybar               /usr/bin/waybar               image
+fuzzel               /usr/bin/fuzzel               image
+kitty                /usr/bin/kitty                image
+foot                 /usr/bin/foot                 image
+dunst                /usr/bin/dunst                image
+swaync               /usr/bin/swaync               image
+wl-clipboard         /usr/bin/wl-copy              image
+cliphist             /usr/bin/cliphist             image
+jq                   /usr/bin/jq                   image
+brightnessctl        /usr/bin/brightnessctl        image
+playerctl            /usr/bin/playerctl            image

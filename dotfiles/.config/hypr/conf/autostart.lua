@@ -1,23 +1,9 @@
 hl.on("hyprland.start", function ()
     local HOME = os.getenv("HOME")
 
-    -- Read wallpaper app setting
-    local wallpaper_app = "quickshell"
-    local f = io.open(HOME .. "/.config/ml4w/settings/wallpaper-app", "r")
-    if f then
-        wallpaper_app = f:read("*l"):match("^%s*(.-)%s*$")
-        f:close()
-    end
-
-    -- Export variables to systemd
-    hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
-
-    -- Restart portals so they catch the environment
-    hl.exec_cmd("systemctl --user stop xdg-desktop-portal xdg-desktop-portal-hyprland")
-    hl.exec_cmd("systemctl --user start xdg-desktop-portal-hyprland xdg-desktop-portal")
-
-    -- awww daemon
-    hl.exec_cmd("awww-daemon")
+    -- Export variables to the session bus. There is no systemd --user on
+    -- Copper, so no --systemd: that switch only talks to a missing daemon.
+    hl.exec_cmd("dbus-update-activation-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
 
     -- Load cursor
     hl.exec_cmd("hyprctl setcursor Bibata-Modern-Ice 24")
@@ -31,18 +17,9 @@ hl.on("hyprland.start", function ()
     -- Wallpaper: hyprpaper is the reliable fallback on minimal Copper images.
     hl.exec_cmd("sh -lc 'command -v hyprpaper >/dev/null 2>&1 || exit 0; pkill -x hyprpaper >/dev/null 2>&1 || true; exec hyprpaper >/tmp/hyprpaper.log 2>&1' &")
 
-    -- Start polkit agent: prefer hyprpolkitagent.service (Ubuntu, via
-    -- packages-ubuntu -- its unit is WantedBy=graphical-session.target,
-    -- which Hyprland never activates, so start it explicitly), falling
-    -- back to polkit-gnome-authentication-agent-1 where that unit
-    -- doesn't exist. Only one should run -- starting both means
-    -- duplicate polkit auth dialogs.
-    hl.exec_cmd("systemctl --user start hyprpolkitagent.service 2>/dev/null || /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 || true")
-
-    -- Restore wallpaper (skip for quickshell — handled inside ml4w-autostart)
-    if wallpaper_app ~= "quickshell" then
-        hl.exec_cmd("~/.config/ml4w/scripts/ml4w-wallpaper-app --restore")
-    end
+    -- The polkit agent is D-Bus activated by the service file the hyprland
+    -- payload ships. There is no systemd --user to start it, and starting it
+    -- by hand as well would race that activation.
 
     -- Autostart scripts -- log to a dated file, keeping only the last 10
     -- logs (the 9 newest existing ones plus the one written now)
