@@ -24,6 +24,7 @@ hyprpicker           /usr/bin/hyprpicker           ingot
 hyprpolkitagent      /usr/libexec/hyprpolkitagent ingot
 
 waybar               /usr/bin/waybar               image
+swaybg               /usr/bin/swaybg               image
 fuzzel               /usr/bin/fuzzel               image
 kitty                /usr/bin/kitty                image
 foot                 /usr/bin/foot                 image
